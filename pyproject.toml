@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "llm-data-ops-agent"
+name = "quill"
 version = "0.1.0"
 description = "LLM-powered agent that auto-generates dbt tests, column documentation, and schema drift alerts."
 readme = "README.md"
@@ -49,14 +49,14 @@ dev = [
 ]
 
 [project.scripts]
-llm-dataops = "llm_data_ops.cli:main"
+quill = "quill.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/shambhavigupta11/llm-data-ops-agent"
-Issues = "https://github.com/shambhavigupta11/llm-data-ops-agent/issues"
+Homepage = "https://github.com/shambhavigupta11/quill"
+Issues = "https://github.com/shambhavigupta11/quill/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/llm_data_ops"]
+packages = ["src/quill"]
 
 [tool.ruff]
 line-length = 100

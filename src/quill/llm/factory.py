@@ -2,10 +2,10 @@
 
 import os
 
-from llm_data_ops.llm.base import BaseLLMClient
-from llm_data_ops.llm.claude import ClaudeClient
-from llm_data_ops.llm.gemini import GeminiClient
-from llm_data_ops.llm.openai import OpenAIClient
+from quill.llm.base import BaseLLMClient
+from quill.llm.claude import ClaudeClient
+from quill.llm.gemini import GeminiClient
+from quill.llm.openai import OpenAIClient
 
 _PROVIDERS: dict[str, type[BaseLLMClient]] = {
     "gemini": GeminiClient,

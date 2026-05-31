@@ -3,8 +3,8 @@
 import json
 from unittest.mock import Mock
 
-from llm_data_ops.generators.dbt_tests import generate_dbt_tests
-from llm_data_ops.models import ColumnSchema, TableSchema
+from quill.generators.dbt_tests import generate_dbt_tests
+from quill.models import ColumnSchema, TableSchema
 
 
 def test_generate_dbt_tests_parses_llm_response():

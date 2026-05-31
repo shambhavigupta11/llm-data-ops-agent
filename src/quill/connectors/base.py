@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 
-from llm_data_ops.models import TableSchema
+from quill.models import TableSchema
 
 
 class BaseConnector(ABC):

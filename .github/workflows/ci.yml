@@ -31,4 +31,4 @@ jobs:
         run: ruff check src/ tests/
 
       - name: Run pytest
-        run: pytest --cov=llm_data_ops --cov-report=term-missing
+        run: pytest --cov=quill --cov-report=term-missing

@@ -4,8 +4,8 @@ Will use google-cloud-bigquery. Requires GOOGLE_APPLICATION_CREDENTIALS env var
 pointing at a service account JSON.
 """
 
-from llm_data_ops.connectors.base import BaseConnector
-from llm_data_ops.models import TableSchema
+from quill.connectors.base import BaseConnector
+from quill.models import TableSchema
 
 
 class BigQueryConnector(BaseConnector):

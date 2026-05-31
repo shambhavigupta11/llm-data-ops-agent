@@ -3,7 +3,7 @@
 import duckdb
 import pytest
 
-from llm_data_ops.connectors.duckdb import DuckDBConnector
+from quill.connectors.duckdb import DuckDBConnector
 
 
 @pytest.fixture

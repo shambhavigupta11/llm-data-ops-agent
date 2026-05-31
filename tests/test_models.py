@@ -1,6 +1,6 @@
 """Tests for Pydantic models and YAML rendering."""
 
-from llm_data_ops.models import ColumnSuggestion, DbtTest, TableSuggestion
+from quill.models import ColumnSuggestion, DbtTest, TableSuggestion
 
 
 def test_dbt_test_yaml_no_config():

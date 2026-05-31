@@ -8,7 +8,7 @@ import os
 
 import requests
 
-from llm_data_ops.llm.base import BaseLLMClient
+from quill.llm.base import BaseLLMClient
 
 
 class GeminiClient(BaseLLMClient):

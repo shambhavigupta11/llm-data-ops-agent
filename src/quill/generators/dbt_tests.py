@@ -7,9 +7,9 @@ a validated TableSuggestion that can be rendered as dbt schema.yml.
 
 import json
 
-from llm_data_ops.llm import get_llm_client
-from llm_data_ops.llm.base import BaseLLMClient
-from llm_data_ops.models import ColumnSuggestion, DbtTest, TableSchema, TableSuggestion
+from quill.llm import get_llm_client
+from quill.llm.base import BaseLLMClient
+from quill.models import ColumnSuggestion, DbtTest, TableSchema, TableSuggestion
 
 SYSTEM_PROMPT = """You are a data engineer reviewing a database table. \
 For each column, suggest:

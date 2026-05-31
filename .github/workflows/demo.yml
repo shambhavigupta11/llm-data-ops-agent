@@ -1,0 +1,53 @@
+name: Demo — Quill
+
+# Demonstrates using the agent as a composite action.
+# In a real dbt repo, you'd trigger this on PRs that modify dbt model files.
+# For this demo, it runs on manual trigger.
+
+on:
+  workflow_dispatch:
+    inputs:
+      table:
+        description: 'Table name in the demo DuckDB to analyze'
+        required: true
+        default: 'users'
+
+jobs:
+  generate-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create demo DuckDB
+        run: |
+          pip install duckdb
+          python -c "
+          import duckdb
+          con = duckdb.connect('demo.duckdb')
+          con.execute('''
+            CREATE TABLE users (
+              id INTEGER, email VARCHAR, status VARCHAR, signed_up_at TIMESTAMP
+            )
+          ''')
+          con.execute('''
+            INSERT INTO users VALUES
+              (1, 'a@example.com', 'active',   '2026-01-01 10:00:00'),
+              (2, 'b@example.com', 'inactive', '2026-02-15 12:00:00'),
+              (3, 'c@example.com', 'pending',  '2026-03-20 09:30:00')
+          ''')
+          "
+
+      - name: Generate dbt tests
+        uses: ./
+        with:
+          command: generate-tests
+          connector: duckdb
+          database: demo.duckdb
+          table: ${{ inputs.table }}
+          llm-provider: gemini
+          post-as-pr-comment: 'false'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

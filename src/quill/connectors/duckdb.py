@@ -5,8 +5,8 @@ Used as the default demo connector. DuckDB ships embedded with this package.
 
 import duckdb
 
-from llm_data_ops.connectors.base import BaseConnector
-from llm_data_ops.models import ColumnSchema, TableSchema
+from quill.connectors.base import BaseConnector
+from quill.models import ColumnSchema, TableSchema
 
 
 class DuckDBConnector(BaseConnector):

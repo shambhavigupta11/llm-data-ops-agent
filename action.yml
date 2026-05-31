@@ -1,0 +1,81 @@
+name: 'Quill'
+description: 'Auto-generate dbt tests, column documentation, or schema drift alerts using an LLM.'
+author: 'Shambhavi Gupta'
+
+branding:
+  icon: 'database'
+  color: 'blue'
+
+inputs:
+  command:
+    description: 'Subcommand to run: generate-tests | generate-docs | schema-drift'
+    required: true
+    default: 'generate-tests'
+  connector:
+    description: 'Data source connector: duckdb | postgres | bigquery'
+    required: true
+    default: 'duckdb'
+  database:
+    description: 'Database path (DuckDB) or connection string (Postgres/BigQuery).'
+    required: true
+  table:
+    description: 'Table name to analyze.'
+    required: true
+  llm-provider:
+    description: 'LLM provider: gemini | claude | openai'
+    required: false
+    default: 'gemini'
+  python-version:
+    description: 'Python version to use in the runner.'
+    required: false
+    default: '3.11'
+  post-as-pr-comment:
+    description: 'If true, posts the result as a comment on the current PR (requires pull_request trigger).'
+    required: false
+    default: 'true'
+
+outputs:
+  result:
+    description: 'Generated YAML / Markdown output.'
+    value: ${{ steps.run.outputs.result }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install quill
+      shell: bash
+      run: pip install ${{ github.action_path }}
+
+    - name: Run agent
+      id: run
+      shell: bash
+      run: |
+        OUTPUT=$(quill ${{ inputs.command }} \
+          --connector ${{ inputs.connector }} \
+          --database ${{ inputs.database }} \
+          --table ${{ inputs.table }})
+        {
+          echo "result<<EOF"
+          echo "$OUTPUT"
+          echo "EOF"
+        } >> "$GITHUB_OUTPUT"
+      env:
+        LLM_PROVIDER: ${{ inputs.llm-provider }}
+
+    - name: Post as PR comment
+      if: ${{ inputs.post-as-pr-comment == 'true' && github.event_name == 'pull_request' }}
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const result = `${{ steps.run.outputs.result }}`;
+          await github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: '## 🤖 Quill\n\n```yaml\n' + result + '\n```',
+          });

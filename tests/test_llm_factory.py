@@ -5,10 +5,10 @@ from unittest.mock import patch
 
 import pytest
 
-from llm_data_ops.llm import get_llm_client
-from llm_data_ops.llm.claude import ClaudeClient
-from llm_data_ops.llm.gemini import GeminiClient
-from llm_data_ops.llm.openai import OpenAIClient
+from quill.llm import get_llm_client
+from quill.llm.claude import ClaudeClient
+from quill.llm.gemini import GeminiClient
+from quill.llm.openai import OpenAIClient
 
 
 @patch.dict(os.environ, {"GEMINI_API_KEY": "fake-key", "LLM_PROVIDER": "gemini"}, clear=False)

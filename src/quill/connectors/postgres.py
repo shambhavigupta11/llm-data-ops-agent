@@ -3,8 +3,8 @@
 Will use SQLAlchemy + psycopg2. POSTGRES_* env vars or explicit connection string.
 """
 
-from llm_data_ops.connectors.base import BaseConnector
-from llm_data_ops.models import TableSchema
+from quill.connectors.base import BaseConnector
+from quill.models import TableSchema
 
 
 class PostgresConnector(BaseConnector):

@@ -1,4 +1,4 @@
-# LLM Data Ops Agent
+# Quill
 
 > Open-source CLI + Python package that uses LLM APIs to auto-generate **dbt tests**, column-level **documentation**, and **schema drift** alerts for Delta Lake, BigQuery, and PostgreSQL tables.
 
@@ -16,7 +16,7 @@ Point it at a database table. It returns:
 
 Ships as:
 
-- A **CLI** (`llm-dataops`) for ad-hoc runs
+- A **CLI** (`quill`) for ad-hoc runs
 - A **Python package** (importable in any pipeline)
 - A **GitHub Action** that runs on PR diffs and posts review comments *(Phase 2)*
 - A **React review UI** for approving suggestions before commit *(Phase 3)*
@@ -33,14 +33,14 @@ Data quality is implicit in most data pipelines but rarely explicit. Engineers k
 
 ```bash
 # Install
-pip install llm-data-ops-agent
+pip install quill
 
 # Set provider (Gemini is free tier, no credit card)
 export LLM_PROVIDER=gemini
 export GEMINI_API_KEY=your_key_here
 
 # Run against a DuckDB table (zero-setup demo)
-llm-dataops generate-tests \
+quill generate-tests \
     --connector duckdb \
     --database ./sample.duckdb \
     --table users
@@ -111,7 +111,7 @@ flowchart LR
 
 ```
 .
-├── src/llm_data_ops/
+├── src/quill/
 │   ├── cli.py                  # Click CLI entry point
 │   ├── models.py               # Pydantic models for suggestions
 │   ├── llm/                    # Provider-agnostic LLM client
