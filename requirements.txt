@@ -1,0 +1,19 @@
+# Core
+pydantic>=2.5
+click>=8.1
+requests>=2.31
+python-dotenv>=1.0
+pyyaml>=6.0
+duckdb>=0.10
+pandas>=2.1
+
+# Optional connectors (install via extras)
+# psycopg2-binary>=2.9      # postgres
+# sqlalchemy>=2.0           # postgres
+# google-cloud-bigquery>=3.13  # bigquery
+# deltalake>=0.15           # delta
+
+# Dev
+pytest>=7.4
+pytest-cov>=4.1
+ruff>=0.1
